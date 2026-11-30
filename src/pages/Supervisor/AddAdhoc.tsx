@@ -689,9 +689,7 @@ const AddAdhoc: React.FC = () => {
                     className="block w-full rounded-md border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                     onChange={handleStartDateChange}
                     disabledDate={(current) =>
-                      !!current &&
-                      (current.isBefore(dayjs().tz("Asia/Singapore"), "day") ||
-                        current.isAfter(getEndOfCurrentWeekSG(), "day"))
+                      !!current && current.isBefore(dayjs().tz("Asia/Singapore"), "day")
                     }
                   />
                 </Form.Item>
@@ -716,7 +714,6 @@ const AddAdhoc: React.FC = () => {
                     disabledDate={(current) => {
                       if (!current) return false;
                       if (current.isBefore(dayjs().tz("Asia/Singapore"), "day")) return true;
-                      if (current.isAfter(getEndOfCurrentWeekSG(), "day")) return true;
                       const startDate: Dayjs | undefined = form.getFieldValue("start_date");
                       return !!startDate && current.isBefore(startDate, "day");
                     }}

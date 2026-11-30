@@ -532,9 +532,7 @@ const EditAdhocModal: React.FC<EditAdhocModalProps> = ({ activity, open, onClose
               onChange={handleStartDateChange}
               allowClear={false}
               disabledDate={(current) =>
-                !!current &&
-                (current.isBefore(dayjs().tz(SG_TZ), "day") ||
-                  current.isAfter(getEndOfCurrentWeekSG(), "day"))
+                !!current && current.isBefore(dayjs().tz(SG_TZ), "day")
               }
             />
           </div>
@@ -550,7 +548,6 @@ const EditAdhocModal: React.FC<EditAdhocModalProps> = ({ activity, open, onClose
               disabledDate={(current) => {
                 if (!current) return false;
                 if (current.isBefore(dayjs().tz(SG_TZ), "day")) return true;
-                if (current.isAfter(getEndOfCurrentWeekSG(), "day")) return true;
                 return !!startDate && current.isBefore(startDate, "day");
               }}
             />
